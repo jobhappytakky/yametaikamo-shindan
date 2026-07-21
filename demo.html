@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「辞めたいかも」の現在地診断｜ジョブハピ滝川</title>
+<meta name="description" content="10問・2分。「辞める？残る？」を、まだ決めなくていい。国家資格キャリアコンサルタント×タロットのジョブハピ滝川がつくった、転職を考え始めた気持ちの現在地に名前をつける無料診断です。">
+<meta property="og:title" content="「辞めたいかも」の現在地診断">
+<meta property="og:description" content="「辞める？残る？」を、まだ決めなくていい。10問・2分の無料診断。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jobhappytakky.github.io/yametaikamo-shindan/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jobhappytakky.github.io/yametaikamo-shindan/og-cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1E2A6E;
+  --night-deep:#10143C;
+  --gold:#C9A24B;
+  --gold-soft:#E4CD8B;
+  --paper:#F7F3E9;
+  --ink:#2B2A33;
+  --ink-soft:#5A5966;
+  --mist:#9FA3C4;
+  --serif:'Shippori Mincho B1', serif;
+  --sans:'Zen Kaku Gothic New', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:
+    radial-gradient(1px 1px at 18% 22%, rgba(228,205,139,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 12%, rgba(228,205,139,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 85% 45%, rgba(228,205,139,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 68%, rgba(228,205,139,.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 60% 85%, rgba(228,205,139,.45) 50%, transparent 51%),
+    linear-gradient(var(--night), var(--night));
+  background-attachment:fixed;
+  color:var(--paper);
+  min-height:100vh;
+  line-height:1.9;
+}
+.wrap{max-width:560px;margin:0 auto;padding:28px 22px 64px}
+.screen{display:none}
+.screen.active{display:block;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 共通パーツ ---------- */
+.eyebrow{
+  font-size:12px;letter-spacing:.32em;color:var(--gold-soft);
+  text-align:center;text-transform:uppercase;margin-bottom:14px;
+}
+.rule{
+  width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:22px auto;border:none;
+}
+.btn{
+  display:block;width:100%;padding:16px 20px;border-radius:6px;
+  font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.08em;
+  cursor:pointer;text-align:center;text-decoration:none;
+  transition:transform .15s ease, opacity .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.98)}
+.btn-gold{
+  background:linear-gradient(135deg,#D4B05C,var(--gold));
+  color:var(--night-deep);border:none;
+  box-shadow:0 6px 24px rgba(201,162,75,.28);
+}
+.btn-ghost{
+  background:transparent;color:var(--mist);border:1px solid rgba(159,163,196,.35);
+  font-weight:500;font-size:14px;
+}
+.footer-note{
+  margin-top:48px;text-align:center;font-size:11.5px;color:var(--mist);line-height:2;
+}
+.footer-note a{color:var(--mist)}
+
+/* ---------- イントロ ---------- */
+#intro .brand{
+  text-align:center;font-size:12.5px;letter-spacing:.18em;color:var(--mist);margin-bottom:34px;
+}
+#intro h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(26px,7.2vw,40px);line-height:1.6;letter-spacing:.06em;
+  text-align:center;margin-bottom:8px;
+}
+#intro h1 .line{display:inline-block}
+#intro h1 .accent{color:var(--gold-soft)}
+#intro .subtitle{
+  text-align:center;font-family:var(--serif);font-size:15px;letter-spacing:.24em;
+  color:var(--gold-soft);margin-bottom:30px;
+}
+#intro .lede{
+  font-size:14.5px;color:#D8D5E6;line-height:2.15;margin-bottom:8px;
+}
+#intro .meta{
+  display:flex;justify-content:center;gap:26px;margin:30px 0 34px;
+  font-size:13px;color:var(--mist);letter-spacing:.1em;
+}
+#intro .meta span b{color:var(--gold-soft);font-family:var(--serif);font-size:17px;margin-right:2px}
+
+/* ---------- 設問 ---------- */
+#quiz .progress-label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:12px;letter-spacing:.2em;color:var(--mist);margin-bottom:8px;
+}
+#quiz .progress-label b{font-family:var(--serif);font-size:18px;color:var(--gold-soft);letter-spacing:.05em}
+.progress-track{height:2px;background:rgba(159,163,196,.25);border-radius:2px;overflow:hidden;margin-bottom:44px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .4s ease}
+#quiz .qtext{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(19px,5.6vw,23px);line-height:1.9;letter-spacing:.04em;
+  min-height:5.4em;margin-bottom:34px;
+}
+.opt{
+  background:rgba(247,243,233,.05);
+  border:1px solid rgba(228,205,139,.32);
+  color:var(--paper);border-radius:6px;
+  margin-bottom:14px;font-weight:500;
+}
+.opt:hover{background:rgba(228,205,139,.12)}
+#quiz .back{
+  margin-top:26px;background:none;border:none;color:var(--mist);
+  font-family:var(--sans);font-size:13px;letter-spacing:.1em;cursor:pointer;
+  text-decoration:underline;text-underline-offset:4px;
+}
+
+/* ---------- 結果：カード ---------- */
+.card-stage{display:flex;justify-content:center;margin:30px 0 10px;perspective:1200px}
+.tarot{
+  width:min(180px, 46vw);aspect-ratio:333/600;position:relative;
+  transform-style:preserve-3d;
+  transition:transform 1.1s cubic-bezier(.2,.7,.25,1);
+}
+.tarot.flipped{transform:rotateY(180deg)}
+.tarot-face{
+  position:absolute;inset:0;border-radius:10px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  overflow:hidden;
+}
+.tarot-back{
+  background:
+    radial-gradient(circle at 50% 50%, rgba(228,205,139,.16) 0, transparent 42%),
+    repeating-linear-gradient(45deg, rgba(228,205,139,.1) 0 2px, transparent 2px 14px),
+    linear-gradient(160deg,#2B3580,#10143C);
+  border:1px solid rgba(228,205,139,.5);
+  box-shadow:0 14px 44px rgba(0,0,0,.5);
+}
+.tarot-back::after{
+  content:'✶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:34px;color:var(--gold-soft);opacity:.8;
+}
+.tarot-front{
+  transform:rotateY(180deg);
+  background:linear-gradient(170deg,#FBF8F0,#EFE8D6);
+  border:1px solid var(--gold);
+  box-shadow:0 14px 44px rgba(0,0,0,.5);
+  color:var(--ink);
+  display:flex;flex-direction:column;
+}
+.tarot-front .inner{
+  position:absolute;inset:9px;border:1px solid rgba(201,162,75,.65);border-radius:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:16px 12px;
+}
+.tarot-front .numeral{
+  font-family:var(--serif);font-size:15px;letter-spacing:.28em;color:#8A6E2F;
+}
+.tarot-front .cname{
+  font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:.3em;
+  writing-mode:vertical-rl;color:var(--ink);
+}
+.tarot-front .orn{font-size:15px;color:var(--gold);letter-spacing:.4em}
+.tarot-front img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:9px;
+  background:#FBF8F0;
+}
+.card-caption{text-align:center;font-size:12px;letter-spacing:.28em;color:var(--mist);margin-bottom:26px}
+
+/* ---------- 結果：本文 ---------- */
+#result .rtitle{
+  text-align:center;font-family:var(--serif);font-weight:700;
+  font-size:clamp(24px,6.8vw,30px);letter-spacing:.06em;line-height:1.7;margin-bottom:6px;
+}
+#result .rsub{
+  text-align:center;font-size:13.5px;color:var(--gold-soft);letter-spacing:.12em;margin-bottom:30px;
+}
+.paper-box{
+  background:var(--paper);color:var(--ink);border-radius:8px;
+  padding:26px 24px;margin-bottom:18px;
+  box-shadow:0 10px 34px rgba(0,0,0,.32);
+}
+.paper-box .label{
+  font-size:11.5px;letter-spacing:.3em;color:#8A6E2F;font-weight:700;margin-bottom:12px;
+}
+.paper-box p{font-size:14.5px;line-height:2.2;color:var(--ink)}
+.paper-box p + p{margin-top:14px}
+.paper-box .aside{color:var(--ink-soft);font-size:13.5px}
+.cta-box{
+  background:rgba(247,243,233,.06);
+  border:1px solid rgba(228,205,139,.4);border-radius:8px;
+  padding:22px 20px;margin:30px 0 14px;
+}
+.profile{display:flex;align-items:center;gap:13px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(228,205,139,.22)}
+.pfp{
+  width:50px;height:50px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  border:1px solid var(--gold);
+  background:linear-gradient(160deg,#2B3580,#10143C);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:20px;color:var(--gold-soft);
+}
+.pfp img{width:100%;height:100%;object-fit:cover}
+.pmeta b{display:block;font-family:var(--serif);font-size:15.5px;letter-spacing:.08em;color:var(--paper)}
+.pmeta span{display:block;font-size:11px;color:var(--mist);letter-spacing:.06em;margin-top:2px}
+.cta-box .lead{font-size:13.5px;color:#D8D5E6;line-height:2.05;margin-bottom:16px}
+.cta-box img.thumb{
+  width:100%;border-radius:6px;margin-bottom:14px;display:block;
+  border:1px solid rgba(228,205,139,.25);
+}
+.share-row{margin-top:14px}
+#result .retry{margin-top:12px}
+
+@media (prefers-reduced-motion: reduce){
+  .tarot{transition:none}
+  .screen.active{animation:none}
+  .progress-bar{transition:none}
+}
+</style>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ イントロ ============ -->
+  <section id="intro" class="screen active">
+    <p class="brand">ジョブハピ滝川｜国家資格キャリコン × タロット</p>
+    <p class="eyebrow">Yametaikamo Shindan</p>
+    <h1><span class="line"><span class="accent">「辞める？残る？」</span>を、</span><br><span class="line">まだ決めなくていい。</span></h1>
+    <hr class="rule">
+    <p class="subtitle">「辞めたいかも」の現在地診断</p>
+    <p class="lede">辞めたいかも。そう思ってから、どれくらい経ちますか。揺れたまま、眺めたまま、決めかねたまま。そんな気持ちのいまの現在地に、名前をつけてみる診断です。10問・2分で終わります。最後に、いまのあなたに1枚のカードが出ます。</p>
+    <div class="meta">
+      <span><b>10</b>問</span>
+      <span>約<b>2</b>分</span>
+      <span><b>無料</b></span>
+    </div>
+    <button class="btn btn-gold" onclick="startQuiz()">診断をはじめる</button>
+    <p class="footer-note">この診断は、自分の気持ちをながめるための読みものです。<br>転職をすすめるものでも、引き止めるものでもありません。</p>
+  </section>
+
+  <!-- ============ 設問 ============ -->
+  <section id="quiz" class="screen">
+    <div class="progress-label"><span>QUESTION</span><span><b id="qnum">1</b> / 10</span></div>
+    <div class="progress-track"><div class="progress-bar" id="pbar"></div></div>
+    <p class="qtext" id="qtext"></p>
+    <button class="btn opt" onclick="answer(2)">よくある</button>
+    <button class="btn opt" onclick="answer(1)">たまにある</button>
+    <button class="btn opt" onclick="answer(0)">ほとんどない</button>
+    <button class="back" id="backBtn" onclick="goBack()">ひとつ前にもどる</button>
+  </section>
+
+  <!-- ============ 結果 ============ -->
+  <section id="result" class="screen">
+    <p class="eyebrow">Your Card</p>
+    <div class="card-stage">
+      <div class="tarot" id="tarot" onclick="flipCard()">
+        <div class="tarot-face tarot-back"></div>
+        <div class="tarot-face tarot-front" id="cardFront">
+          <div class="inner">
+            <div class="numeral" id="cardNumeral"></div>
+            <div class="cname" id="cardName"></div>
+            <div class="orn">✶ ✶ ✶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="card-caption" id="cardCaption">カードをタップしてめくる</p>
+
+    <h2 class="rtitle" id="rTitle"></h2>
+    <p class="rsub" id="rSub"></p>
+
+    <div class="paper-box">
+      <p class="label">いまの現在地</p>
+      <p id="rMain"></p>
+      <p class="aside" id="rAside"></p>
+    </div>
+
+    <div class="paper-box" id="stepBox">
+      <p class="label">明日の一歩</p>
+      <p id="rStep"></p>
+    </div>
+
+    <div class="paper-box">
+      <p class="label">カードの意味</p>
+      <p id="rCard"></p>
+    </div>
+
+    <div class="cta-box" id="ctaBox">
+      <a class="profile" id="profileLink" style="text-decoration:none" target="_blank" rel="noopener">
+        <div class="pfp" id="pfp">滝</div>
+        <div class="pmeta"><b>ジョブハピ滝川</b><span>国家資格キャリアコンサルタント × タロット</span></div>
+      </a>
+      <p class="lead" id="ctaLead"></p>
+      <img class="thumb" id="ctaThumb" alt="" style="display:none">
+      <a class="btn btn-gold" id="ctaBtn" target="_blank" rel="noopener"></a>
+    </div>
+
+    <div class="share-row" style="display:flex;gap:10px">
+      <a class="btn btn-ghost" id="shareBtn" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="btn btn-ghost" id="shareThreadsBtn" target="_blank" rel="noopener">Threadsでシェア</a>
+    </div>
+    <button class="btn btn-ghost" id="tellBtn" onclick="tellDiagnosis()" style="margin-top:10px">この診断を教える</button>
+    <button class="btn btn-ghost retry" onclick="location.reload()">もう一度診断する</button>
+    <a href="https://jobhappytakky.github.io/shindan/" target="_blank" rel="noopener"
+       onclick="logEvent({event:'cross_click', main:'', sub:'', card:''})"
+       style="display:block;text-align:center;margin-top:18px;font-size:12.5px;color:var(--mist);text-decoration:underline;text-underline-offset:4px">ほかの診断をみる｜診断の館</a>
+
+    <p class="footer-note">「辞めたいかも」の現在地診断<br>ジョブハピ滝川｜国家資格キャリコン × タロット</p>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   設定：GASのWebアプリURLを貼ると、リンク・サムネ・画像を
+   スプレッドシートから読み込み、結果ログを記録します。
+   空のままでも診断はページ内蔵のデフォルト設定で完全動作します。
+============================================================ */
+const GAS_URL = ''; /* demoはログ送信なし（下でlogEvent無効化） */
+
+/* プロフィールアイコンのURL（空なら「滝」の意匠丸で表示） */
+const PROFILE_IMG = 'icon.png';
+
+/* プロフィールのリンク先（XのプロフィールURL。空ならリンクなし） */
+const PROFILE_URL = 'https://x.com/jobhappy_takky';
+
+/* ---------- 設問（Q番号→タイプ軸） ---------- */
+const QUESTIONS = [
+  {t:'me',    q:'ふとした瞬間に、「辞めたいかも」という言葉が頭をよぎる'},
+  {t:'tenbin',q:'今の会社の良いところと嫌なところを、交互に数えてしまう'},
+  {t:'nagame',q:'求人サイトやアプリを、なんとなく開いてしまうことがある'},
+  {t:'ippo',  q:'転職したい気持ちは固まってきたのに、最後の一歩が出ない'},
+  {t:'namae', q:'転職したいのか、ただ今が疲れているだけなのか、自分でも分からない'},
+  {t:'me',    q:'「辞めたい」という気持ちを、まだ誰にも話せていない'},
+  {t:'tenbin',q:'「残った方がいい気がする日」と「出た方がいい気がする日」が、交互にやってくる'},
+  {t:'nagame',q:'気になる求人を見つけても、応募のボタンまでは進まない'},
+  {t:'ippo',  q:'「あとは決めるだけ」の状態のまま、しばらく時間が経っている'},
+  {t:'namae', q:'不安なのか、面倒なのか、怖いのか。動けない理由に名前がつけられない'}
+];
+
+/* ---------- 5タイプ本文（確定版モジュール） ---------- */
+const TYPES = {
+  me:{
+    name:'辞めたいの芽型',
+    main:'あなたの現在地は、「辞めたいかも」が芽生えたばかりの地点のようです。転職という言葉を使うのはまだ大げさな気がして、この気持ちをどう扱えばいいのか、置き場所が決まっていない。でも、ふとした瞬間に頭をよぎる。それは甘えでも気の迷いでもなく、あなたの中のセンサーが何かを感じ取り始めた、という合図かもしれません。芽の段階で気づけたことは、むしろ早い方です。',
+    step:'「辞めたいかも」がよぎった瞬間に、その直前に何があったかを一言だけスマホにメモしてみてください。芽には必ず土があります。3つ集まると、この気持ちがどこから生えているのかが見え始めます。',
+    aside:'そこに少しだけ、「辞めたいかも」という芽生えたばかりの気持ちも混ざっているようです。'
+  },
+  tenbin:{
+    name:'天秤型',
+    main:'あなたの現在地は、「揺れ」の真ん中のようです。残った方がいい気がする日と、出た方がいい気がする日が交互にやってくる。それは優柔不断だからではありません。残る側の皿にも、出る側の皿にも、ちゃんと載せるものがあるからです。失うものが何もない人は、そもそも揺れません。揺れの長さは、あなたがこの選択を軽く扱っていないことの証拠でもあります。',
+    step:'今日一日の中で、天秤が「残る側」か「出る側」に傾いた瞬間を、どちらか1つだけメモしてみてください。揺れそのものは止められなくても、何で傾くのかが集まると、天秤の針は少しずつ読めるようになります。',
+    aside:'そこに少しだけ、残るか出るかで揺れる気持ちも混ざっているようです。'
+  },
+  nagame:{
+    name:'求人ながめ型',
+    main:'あなたの現在地は、「眺める」と「動く」のあいだのようです。求人サイトは開いている。気になる会社に目が留まることもある。でも、応募のボタンまでは、なかなか進まない。それはやる気がないからではありません。眺めている時間は、自分の条件や譲れないものを、画面越しに測っている時間でもあるからです。ウィンドウショッピングにも、ちゃんと目は肥えていきます。ただ、測るための物差しがまだ言葉になっていないと、眺める時間だけが長くなっていくようです。',
+    step:'最近見た求人の中で「ちょっといいかも」と思った1件について、どこに目が留まったのかを一言だけメモしてみてください。給料でも、勤務地でも、雰囲気でも構いません。それがあなたの物差しの、最初の目盛りになります。',
+    aside:'そこに少しだけ、求人を眺めては閉じる時間も混ざっているようです。'
+  },
+  ippo:{
+    name:'あと一歩型',
+    main:'あなたの現在地は、扉の前のようです。転職したい気持ちは固まってきている。調べることも、考えることも、たぶんもう十分にやってきた。それでも最後の一歩が出ないのは、臆病だからではありません。今の場所で積み上げてきたものの重さを、ちゃんと知っている人ほど、扉の前で立ち止まるものです。慎重さは、あなたが失いたくないものをきちんと持っている、ということでもあります。',
+    step:'「動かない理由」を1つだけ、文字にしてみてください。頭の中にある間は大きく見えていた理由が、書き出すと案外小さいことも、逆に本当に大事な理由だと分かることもあります。どちらに転んでも、一歩分の前進です。',
+    aside:'そこに少しだけ、最後の一歩の手前で立ち止まる気持ちも混ざっているようです。'
+  },
+  namae:{
+    name:'名前まだ型',
+    main:'あなたの迷いには、まだ名前がついていない段階のようです。転職したいのか、ただ今が疲れているだけなのか。不安なのか、面倒なのか、怖いのか。聞かれてもうまく説明できないのは、考えていないからではありません。仕事のこと、これからのこと、自分のことを、全部まとめて考えているからこそ、一言にならないのです。名前がつく前の気持ちに、無理に名前をつけて急ぐ必要はありません。',
+    step:'「辞めたいかも」でも「疲れたな」でも、心が動いた瞬間に、その一言だけをスマホにメモしてみてください。3つ集まる頃には、この気持ちの輪郭が見え始めます。',
+    aside:'そこに少しだけ、まだ言葉になっていない引っかかりも残っているようです。'
+  }
+};
+
+/* ---------- 特殊2結果 ---------- */
+const SPECIALS = {
+  jutai:{
+    name:'気持ち渋滞',
+    title:'辞めたい理由も、迷いも、一度に押し寄せている時期',
+    main:'どの項目も高めでした。辞めたい気持ちも、残るか出るかの揺れも、求人を眺める時間も、決めきれない足踏みも、全部が一度に押し寄せて、詰まっている状態かもしれません。それだけ真剣に、この先のことを考え続けてきたということでもあります。進みたい気持ちがなければ、そもそも渋滞は起きません。全部を今日さばく必要はありません。一度ぜんぶ紙の上に出して、並べ直していい時期です。',
+    step:'いま頭の中にあるものを、順番も整理も気にせず、3つだけ書き出してみてください。詰まっているものは、1つずつなら動き出せます。',
+    card:'塔'
+  },
+  sekai:{
+    name:'現在地よし',
+    title:'今のあなたの現在地は、今の場所でよさそうです',
+    main:'どの項目も低めでした。「辞めたいかも」と思ってここに来たのかもしれませんが、測ってみると、どの迷いも、あなたを立ち止まらせるほどの大きさではないようです。それは鈍いということではなく、今の場所を、今の速度で、ちゃんと走れているということです。この診断がお役に立てることは、今日はなさそうです。今の現在地のまま、どうぞ進んでください。また揺れた時は、いつでもどうぞ。',
+    step:null,
+    card:'世界'
+  }
+};
+
+/* ---------- 主×副→カード ---------- */
+const CARD_MATRIX = {
+  me:    {tenbin:'恋人', nagame:'星', ippo:'魔術師', namae:'女教皇'},
+  tenbin:{me:'節制', nagame:'運命の輪', ippo:'正義', namae:'吊るされた男'},
+  nagame:{me:'月', tenbin:'隠者', ippo:'戦車', namae:'女帝'},
+  ippo:  {me:'審判', tenbin:'力', nagame:'愚者', namae:'悪魔'},
+  namae: {me:'死神', tenbin:'教皇', nagame:'太陽', ippo:'皇帝'}
+};
+
+/* ---------- カード意味づけ22本＋番号 ---------- */
+const CARDS = {
+  '愚者':{n:'0',m:'旅の始まりのカードです。完璧な準備を終えてから歩き出す人は、実はあまりいません。足りないものは、歩きながら揃えていけます。扉の前の荷物は、もう十分に重いはずです。'},
+  '魔術師':{n:'I',m:'始まりの才能のカードです。気持ちはまだ芽の段階でも、これまでの経験という道具は、机の上にもう揃い始めています。始める時が来たら、手ぶらではありません。'},
+  '女教皇':{n:'II',m:'静けさと直感のカードです。「辞めたいかも」の奥には、まだ言葉になる前の直感が眠っています。急いで言葉にしなくて大丈夫です。静かに置いておくと、直感は自分から輪郭を持ち始めます。'},
+  '女帝':{n:'III',m:'豊かさと休息のカードです。応募を急ぐことだけが転職の準備ではありません。ちゃんと寝ること、休みの日は仕事のことを考えずに過ごすこと。余力を取り戻す時間も、この時期の立派な準備の一部です。'},
+  '皇帝':{n:'IV',m:'軸と決断のカードです。名前のつかない迷いは、「これだけは譲れない」という自分の条件が言葉になった瞬間、急に輪郭を持ち始めます。あなたの中には、その条件がもうあるのかもしれません。'},
+  '教皇':{n:'V',m:'対話のカードです。気持ちに名前がつかない時は、一人で考え続けるより、誰かに話しながらの方が見つかりやすいものです。話を聴いてもらうこと自体が、次の扉になるかもしれません。'},
+  '恋人':{n:'VI',m:'選択のカードです。芽生えたばかりの気持ちは、もう「残るか、出るか」という選択の入口に立っています。急いで選ぶ必要はありませんが、入口に立ったこと自体が、一つの前進です。'},
+  '戦車':{n:'VII',m:'前へ進む力のカードです。眺めているだけに見える時間の中でも、推進力は静かに貯まっています。あとは走る方向です。方向が定まった時、この貯まりは一気に効いてきます。'},
+  '力':{n:'VIII',m:'しなやかな強さのカードです。迷いを断ち切って、勢いで飛び込むことだけが、決める力ではありません。迷いを抱えたまま、それでも静かに一歩を出す。そういう強さを、このカードは指しています。'},
+  '隠者':{n:'IX',m:'灯りのカードです。外の求人を照らす前に、手元の灯りで自分の条件を照らし直す時期のようです。何を探しているかが分かってから探す方が、同じ画面でも見えるものが変わります。'},
+  '運命の輪':{n:'X',m:'巡りのカードです。気持ちは行ったり来たりでも、流れそのものは、もう動き始めているようです。回っているものは、止まっているものより、ずっと着地に近い場所にいます。'},
+  '正義':{n:'XI',m:'天秤のカードです。あなたの中の天秤は、飾りではなく、ちゃんと仕事をしています。針が揺れるのは、両方の皿に載っているものを、どちらも正直に測っている証拠です。傾きかけた針は、やがて自分の答えを指します。'},
+  '吊るされた男':{n:'XII',m:'視点が変わるカードです。揺れたまま動けない時期は、止まっているようでいて、実は見る角度が変わる直前でもあります。逆さまだから見えるものがあります。'},
+  '死神':{n:'XIII',m:'怖い絵ですが、意味は「終わりと再生」。名前のつかないこの気持ちの正体は、今の働き方の何かが、少しずつ終わりに向かっている感覚なのかもしれません。それは怖いことではなく、次が始まる合図でもあります。'},
+  '節制':{n:'XIV',m:'配合のカードです。残る理由と出る理由を、行ったり来たりしながら測っている。それは迷走ではなく、二つの液体を少しずつ注ぎながら、自分に合う配合を探している時間です。ちょうどいい割合は、混ぜた人にしか分かりません。'},
+  '悪魔':{n:'XV',m:'鎖のカードです。最後の一歩を止めているものの正体は、案外「ここまで我慢したのだから」とか「今辞めたら悪い気がする」といった、自分で掛けた鎖かもしれません。よく見るとその鎖は、ゆるく掛かっているだけです。'},
+  '塔':{n:'XVI',m:'怖い絵ですが、意味は「立て直し」。積み上がった気持ちを一度ぜんぶ出して、積み直すサインのようです。崩れる前が、一番苦しいのです。'},
+  '星':{n:'XVII',m:'希望のカードです。行き先はまだ遠い光のようにしか見えていないかもしれません。それでも、光がある方角に顔を向け始めたこと自体が、このカードの意味です。'},
+  '月':{n:'XVIII',m:'夜道のカードです。求人票の向こう側は、夜のもやの中の景色に似ています。実際より良く見えたり、逆に不安が大きく見えたりする。実像が分かるのは、もう少し近づいてからです。夜は、必ず明けていきます。'},
+  '太陽':{n:'XIX',m:'明るさのカードです。難しく考えすぎているだけ、という可能性もあります。夜に考えると絡まって見えたことが、朝の光の下では案外シンプルだった。そういう経験は、誰にでもあるはずです。この気持ちも、光の当て方次第かもしれません。'},
+  '審判':{n:'XX',m:'呼び声のカードです。扉の前まで来たあなたは、心の奥で鳴っている「本当はもう決めている」という声に、うすうす気づいているのかもしれません。決断とは、新しく決めることより、すでにある答えを認めることだったりします。'},
+  '世界':{n:'XXI',m:'完成のカードです。迷いに追い立てられず、今の場所を自分の速度で走れている人に出ます。'}
+};
+
+/* ---------- CTAデフォルト（GAS設定があれば上書きされる） ---------- */
+const CTA_DEFAULT = {
+  me:    {label:'この気持ちの先をみてもらう', url:'https://coconala.com/services/3465805', thumb:'', show:true},
+  tenbin:{label:'残るか出るかをみてもらう', url:'https://coconala.com/services/3465805', thumb:'', show:true},
+  nagame:{label:'選ぶ物差しをみてもらう', url:'https://coconala.com/services/3465805', thumb:'', show:true},
+  ippo:  {label:'踏み出す時期をみてもらう', url:'https://coconala.com/services/3465805', thumb:'', show:true},
+  namae: {label:'この気持ちの正体をみてもらう', url:'https://coconala.com/services/3465805', thumb:'', show:true},
+  jutai: {label:'まるごとみてもらう', url:'https://coconala.com/services/3465805', thumb:'', show:true},
+  sekai: {label:'', url:'', thumb:'', show:false}
+};
+const CTA_LEAD = 'この現在地から先を、もっとちゃんと言葉にしたい方へ。国家資格キャリアコンサルタントが、鑑定書というかたちでお作りしています。';
+const CARD_IMAGES = { /* リポジトリ同梱のライダー版。スプシ「カード画像」シートのURLがあれば上書き可能 */
+  '愚者':'0fool.jpg', '魔術師':'1magician.jpg', '女教皇':'2highpreistess.jpg',
+  '女帝':'3empress.jpg', '皇帝':'4emperor.jpg', '教皇':'5hierophant.jpg',
+  '恋人':'6lovers.jpg', '戦車':'7chariot.jpg', '力':'8strength.jpg',
+  '運命の輪':'10fortune.jpg', '正義':'11justice.jpg', '吊るされた男':'12hangedman.jpg',
+  '死神':'13death.jpg', '節制':'14temperance.jpg', '悪魔':'15devil.jpg',
+  '塔':'16tower.jpg', '星':'17star.jpg', '月':'18moon.jpg',
+  '太陽':'19sun.jpg', '世界':'21world.jpg',
+  '隠者':'9hermit.jpg', '審判':'20judgement.jpg'
+};
+
+/* ---------- 同点時の優先順位（正体不明を最優先） ---------- */
+const PRIORITY = ['namae','me','tenbin','nagame','ippo'];
+
+/* カード名→シェアページslug（結果別OGP用） */
+const SITE_BASE = 'https://jobhappytakky.github.io/yametaikamo-shindan/';
+const TELL_TEXT = '「辞めたいかも」に、現在地がわかる診断です。10問・2分。\n';
+const CARD_SLUGS = {
+  '愚者':'fool','魔術師':'magician','女教皇':'priestess','女帝':'empress',
+  '皇帝':'emperor','教皇':'hierophant','恋人':'lovers','戦車':'chariot',
+  '力':'strength','隠者':'hermit','運命の輪':'fortune','正義':'justice',
+  '吊るされた男':'hangedman','死神':'death','節制':'temperance','悪魔':'devil',
+  '塔':'tower','星':'star','月':'moon','太陽':'sun','審判':'judgement','世界':'world'
+};
+
+/* ============================================================ */
+let config = {cta: JSON.parse(JSON.stringify(CTA_DEFAULT)), cards:{}};
+document.addEventListener('DOMContentLoaded', () => {
+  if (PROFILE_IMG) {
+    document.getElementById('pfp').innerHTML = '<img src="' + PROFILE_IMG + '" alt="ジョブハピ滝川">';
+  }
+  if (PROFILE_URL) {
+    document.getElementById('profileLink').href = PROFILE_URL;
+  }
+});
+let step = 0;
+const answers = [];
+
+/* GAS設定の読み込み（失敗しても内蔵デフォルトで動く） */
+if (GAS_URL) {
+  fetch(GAS_URL + '?action=config')
+    .then(r => r.json())
+    .then(d => {
+      if (d && d.cta) {
+        for (const k in d.cta) {
+          if (config.cta[k]) Object.assign(config.cta[k], d.cta[k]);
+        }
+      }
+      if (d && d.cards) Object.assign(config.cards, d.cards);
+    })
+    .catch(() => {});
+}
+
+function logEvent(payload){
+  if (!GAS_URL) return;
+  try {
+    fetch(GAS_URL, {method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify(payload)});
+  } catch(e){}
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){
+  step = 0; answers.length = 0;
+  renderQuestion();
+  show('quiz');
+}
+
+function renderQuestion(){
+  document.getElementById('qnum').textContent = step + 1;
+  document.getElementById('pbar').style.width = (step / QUESTIONS.length * 100) + '%';
+  document.getElementById('qtext').textContent = QUESTIONS[step].q;
+  document.getElementById('backBtn').style.visibility = step === 0 ? 'hidden' : 'visible';
+}
+
+function answer(v){
+  answers[step] = v;
+  step++;
+  if (step < QUESTIONS.length) { renderQuestion(); }
+  else { finish(); }
+}
+
+function goBack(){
+  if (step > 0) { step--; renderQuestion(); }
+}
+
+function finish(){
+  const scores = {me:0, tenbin:0, nagame:0, ippo:0, namae:0};
+  QUESTIONS.forEach((q,i) => { scores[q.t] += answers[i] || 0; });
+
+  const axes = Object.keys(scores);
+  const allHigh = axes.every(k => scores[k] >= 3);
+  const allLow  = axes.every(k => scores[k] <= 1);
+
+  let resultKey, mainT = null, subT = null, cardName;
+
+  if (allHigh) {
+    resultKey = 'jutai'; cardName = SPECIALS.jutai.card;
+  } else if (allLow) {
+    resultKey = 'sekai'; cardName = SPECIALS.sekai.card;
+  } else {
+    const sorted = axes.slice().sort((a,b) => {
+      if (scores[b] !== scores[a]) return scores[b] - scores[a];
+      return PRIORITY.indexOf(a) - PRIORITY.indexOf(b);
+    });
+    mainT = sorted[0]; subT = sorted[1];
+    resultKey = mainT;
+    cardName = CARD_MATRIX[mainT][subT];
+  }
+
+  renderResult(resultKey, mainT, subT, cardName);
+  logEvent({event:'complete',
+    main: mainT ? TYPES[mainT].name : SPECIALS[resultKey].name,
+    sub:  subT ? TYPES[subT].name : '',
+    card: cardName});
+  show('result');
+}
+
+function renderResult(key, mainT, subT, cardName){
+  const card = CARDS[cardName];
+
+  /* カード面：画像があれば差し込み、なければ意匠カード */
+  const front = document.getElementById('cardFront');
+  const img = config.cards[cardName] || CARD_IMAGES[cardName];
+  if (img) {
+    front.innerHTML = '<img src="' + img + '" alt="' + cardName + '">';
+  } else {
+    document.getElementById('cardNumeral').textContent = card.n;
+    document.getElementById('cardName').textContent = cardName;
+  }
+
+  if (mainT) {
+    document.getElementById('rTitle').textContent = TYPES[mainT].name;
+    document.getElementById('rSub').textContent = '隠し味：' + TYPES[subT].name.replace('型','');
+    document.getElementById('rMain').textContent = TYPES[mainT].main;
+    document.getElementById('rAside').textContent = TYPES[subT].aside;
+    document.getElementById('rStep').textContent = TYPES[mainT].step;
+    document.getElementById('stepBox').style.display = '';
+  } else {
+    const sp = SPECIALS[key];
+    document.getElementById('rTitle').textContent = sp.title;
+    document.getElementById('rSub').textContent = '';
+    document.getElementById('rMain').textContent = sp.main;
+    document.getElementById('rAside').textContent = '';
+    if (sp.step) {
+      document.getElementById('rStep').textContent = sp.step;
+      document.getElementById('stepBox').style.display = '';
+    } else {
+      document.getElementById('stepBox').style.display = 'none';
+    }
+  }
+
+  document.getElementById('rCard').textContent = '【' + cardName + '】 ' + card.m;
+  window._currentCard = {name: cardName, n: card.n};
+
+  /* CTA */
+  const cta = config.cta[key] || {show:false};
+  const box = document.getElementById('ctaBox');
+  if (cta.show && cta.url) {
+    box.style.display = '';
+    document.getElementById('ctaLead').textContent = CTA_LEAD;
+    const btn = document.getElementById('ctaBtn');
+    btn.textContent = cta.label;
+    btn.href = cta.url;
+    btn.onclick = () => logEvent({event:'cta_click',
+      main: mainT ? TYPES[mainT].name : SPECIALS[key].name,
+      sub: subT ? TYPES[subT].name : '', card: cardName});
+    const th = document.getElementById('ctaThumb');
+    if (cta.thumb) { th.src = cta.thumb; th.style.display = 'block'; }
+    else { th.style.display = 'none'; }
+  } else {
+    box.style.display = 'none';
+  }
+
+  /* シェア */
+  const resultName = mainT ? TYPES[mainT].name : SPECIALS[key].name;
+  const text = '「辞めたいかも」の現在地診断で「' + resultName + '」でした。出たカードは【' + cardName + '】。\n#辞めたいかも診断\n';
+  const slug = CARD_SLUGS[cardName];
+  const shareUrl = slug ? (SITE_BASE + 'share-' + slug + '.html') : (SITE_BASE);
+  document.getElementById('shareBtn').href =
+    'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) +
+    '&url=' + encodeURIComponent(shareUrl);
+  document.getElementById('shareThreadsBtn').href =
+    'https://www.threads.net/intent/post?text=' + encodeURIComponent(text + shareUrl);
+}
+
+function tellDiagnosis(){
+  const payload = TELL_TEXT + SITE_BASE;
+  const done = () => {
+    const b = document.getElementById('tellBtn');
+    b.textContent = 'コピーしました。あとは貼るだけ';
+    setTimeout(() => { b.textContent = 'この診断を教える'; }, 2500);
+  };
+  logEvent({event:'tell_click', main:'', sub:'', card:''});
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(done).catch(() => fallbackCopy(payload, done));
+  } else { fallbackCopy(payload, done); }
+}
+function fallbackCopy(t, done){
+  const ta = document.createElement('textarea');
+  ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+function flipCard(){
+  document.getElementById('tarot').classList.add('flipped');
+  const c = window._currentCard;
+  document.getElementById('cardCaption').textContent = c ? (c.n + ' ・ ' + c.name) : 'あなたに出た1枚';
+}
+</script>
+
+<div id="demoPanel" style="position:fixed;right:10px;bottom:10px;z-index:99;background:rgba(16,20,60,.95);border:1px solid #C9A24B;border-radius:8px;padding:10px;font-size:12px;color:#F7F3E9;max-width:230px">
+  <b style="color:#E4CD8B">検収用demo</b>（ログ送信なし）<br>
+  <select id="demoSel" style="width:100%;margin:8px 0;padding:4px"></select>
+  <button onclick="demoShow()" style="width:100%;padding:6px;background:#C9A24B;border:none;border-radius:4px;font-weight:700">この結果を表示</button>
+</div>
+<script>
+logEvent = function(){};
+(function(){
+  const sel = document.getElementById('demoSel');
+  const axes = ['me','tenbin','nagame','ippo','namae'];
+  axes.forEach(m => {
+    Object.keys(CARD_MATRIX[m]).forEach(s => {
+      const o = document.createElement('option');
+      o.value = m + ':' + s;
+      o.textContent = TYPES[m].name + ' × ' + TYPES[s].name.replace('型','') + '（' + CARD_MATRIX[m][s] + '）';
+      sel.appendChild(o);
+    });
+  });
+  [['jutai','気持ち渋滞（塔）'],['sekai','現在地よし（世界）']].forEach(p => {
+    const o = document.createElement('option');
+    o.value = 'sp:' + p[0]; o.textContent = p[1]; sel.appendChild(o);
+  });
+})();
+function demoShow(){
+  const v = document.getElementById('demoSel').value;
+  const t = document.getElementById('tarot');
+  t.classList.remove('flipped');
+  document.getElementById('cardCaption').textContent = 'カードをタップしてめくる';
+  if (v.startsWith('sp:')) {
+    const key = v.slice(3);
+    renderResult(key, null, null, SPECIALS[key].card);
+  } else {
+    const parts = v.split(':');
+    renderResult(parts[0], parts[0], parts[1], CARD_MATRIX[parts[0]][parts[1]]);
+  }
+  show('result');
+}
+</script>
+</body>
+</html>
